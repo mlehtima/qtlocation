@@ -18,7 +18,7 @@ Source0: %{name}-%{version}.tar.bz2
 Patch0: qtlocation-gcc10.patch
 
 # filter plugin/qml provides
-%global __provides_exclude_from ^(%{_opt_qt5_archdatadir}/qml/.*\\.so|%{_opt_qt5_plugindir}/.*\\.so)$
+%global __provides_exclude_from ^(%{_opt_qt5_qmldir}/.*\\.so|%{_opt_qt5_plugindir}/.*\\.so)$
 %{?opt_qt5_default_filter}
 
 BuildRequires: make
@@ -101,11 +101,11 @@ popd
 %files
 %license LICENSE.GPL* LICENSE.LGPL*
 %{_opt_qt5_libdir}/libQt5Location.so.5*
-%{_opt_qt5_archdatadir}/qml/QtLocation/
+%{_opt_qt5_qmldir}/QtLocation/
 %{_opt_qt5_plugindir}/geoservices/
 %{_opt_qt5_libdir}/libQt5Positioning.so.5*
-%dir %{_opt_qt5_archdatadir}/qml/QtPositioning
-%{_opt_qt5_archdatadir}/qml/QtPositioning/*
+%dir %{_opt_qt5_qmldir}/QtPositioning
+%{_opt_qt5_qmldir}/QtPositioning/*
 %{_opt_qt5_qmldir}/Qt/labs/location/*
 %dir %{_opt_qt5_plugindir}/position
 %{_opt_qt5_libdir}/libQt5PositioningQuick.so.5*
